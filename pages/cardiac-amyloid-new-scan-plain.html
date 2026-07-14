@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>心臟裡的「壞蛋白」：一種新檢查能提早看見它（白話版）</title>
+<meta name="description" content="用生活化的方式，帶你認識心臟類澱粉沉積症，以及一種能提早、全身、不分型別看見它的新式 PET 檢查。">
+<style>
+  :root{
+    --accent:#0d9488; --accent-strong:#0f766e; --accent-soft:#ccfbf1; --accent-2:#4f46e5;
+    --bg:#f8fafc; --surface:#fff; --surface-2:#f1f5f9; --border:#e2e8f0;
+    --text:#0f172a; --text-soft:#475569; --text-mute:#64748b;
+    --info:#0284c7; --info-soft:#e0f2fe; --ok:#16a34a; --ok-soft:#dcfce7;
+    --warn:#d97706; --warn-soft:#fef3c7; --danger:#dc2626; --danger-soft:#fee2e2;
+    --radius:14px; --shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px -12px rgba(15,23,42,.18);
+    --maxw:780px;
+    --font:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Segoe UI",system-ui,-apple-system,sans-serif;
+    --mono:"SFMono-Regular",ui-monospace,Consolas,monospace;
+  }
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+    --accent:#2dd4bf; --accent-strong:#5eead4; --accent-soft:#134e4a; --accent-2:#818cf8;
+    --bg:#0b1120; --surface:#121a2b; --surface-2:#1a2438; --border:#26324a;
+    --text:#e8edf6; --text-soft:#aeb9cc; --text-mute:#8593ad;
+    --info:#38bdf8; --info-soft:#0c2b3f; --ok:#4ade80; --ok-soft:#0f2e1c;
+    --warn:#fbbf24; --warn-soft:#3a2c0a; --danger:#f87171; --danger-soft:#3a1414;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.6);
+  }}
+  :root[data-theme="dark"]{
+    --accent:#2dd4bf; --accent-strong:#5eead4; --accent-soft:#134e4a; --accent-2:#818cf8;
+    --bg:#0b1120; --surface:#121a2b; --surface-2:#1a2438; --border:#26324a;
+    --text:#e8edf6; --text-soft:#aeb9cc; --text-mute:#8593ad;
+    --info:#38bdf8; --info-soft:#0c2b3f; --ok:#4ade80; --ok-soft:#0f2e1c;
+    --warn:#fbbf24; --warn-soft:#3a2c0a; --danger:#f87171; --danger-soft:#3a1414;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.6);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);
+    line-height:1.85;font-size:18px;letter-spacing:.01em;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px 96px}
+  header.hero{background:
+      radial-gradient(120% 140% at 100% 0%,var(--accent-soft) 0%,transparent 55%),
+      linear-gradient(180deg,var(--surface) 0%,var(--bg) 100%);
+    border-bottom:1px solid var(--border)}
+  .hero-inner{max-width:var(--maxw);margin:0 auto;padding:40px 20px 34px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;
+    color:var(--accent-strong);background:var(--accent-soft);padding:5px 12px;border-radius:999px;letter-spacing:.04em}
+  h1{font-size:clamp(1.8rem,5vw,2.5rem);line-height:1.3;margin:16px 0 10px;letter-spacing:-.01em}
+  .lede{font-size:1.14rem;color:var(--text-soft);margin:0;max-width:60ch}
+  .meta{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px 16px;font-size:.85rem;color:var(--text-mute)}
+  .meta b{color:var(--text-soft);font-weight:600}
+  h2{font-size:1.5rem;margin:2.4em 0 .6em;letter-spacing:-.01em}
+  h2 .num{color:var(--accent);font-variant-numeric:tabular-nums;margin-inline-end:.4em}
+  h3{font-size:1.16rem;margin:1.8em 0 .5em}
+  p{margin:0 0 1.1em}
+  a{color:var(--accent-strong);text-underline-offset:3px}
+  strong{font-weight:700}
+  mark{background:var(--accent-soft);color:inherit;padding:0 .2em;border-radius:4px}
+  ul,ol{padding-inline-start:1.4em;margin:0 0 1.2em}
+  li{margin:.4em 0}
+  hr{border:0;border-top:1px solid var(--border);margin:2.4em 0}
+  .callout{border:1px solid var(--border);border-inline-start:4px solid var(--accent);
+    background:var(--surface);border-radius:var(--radius);padding:16px 18px;margin:1.4em 0;box-shadow:var(--shadow)}
+  .callout .c-title{font-weight:700;margin:0 0 .4em;display:flex;align-items:center;gap:8px}
+  .callout p:last-child,.callout ul:last-child{margin-bottom:0}
+  .callout.info{border-inline-start-color:var(--info)} .callout.info .c-title{color:var(--info)}
+  .callout.tldr .c-title{color:var(--accent-strong)}
+  .callout.ok{border-inline-start-color:var(--ok)} .callout.ok .c-title{color:var(--ok)}
+  .callout.warn{border-inline-start-color:var(--warn)} .callout.warn .c-title{color:var(--warn)}
+  .callout.danger{border-inline-start-color:var(--danger)} .callout.danger .c-title{color:var(--danger)}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:1.4em 0}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:16px 18px;box-shadow:var(--shadow)}
+  .card .k{font-weight:700;color:var(--accent-strong);margin:0 0 .3em}
+  .card .v{color:var(--text-soft);font-size:.95rem;margin:0}
+  ol.steps{list-style:none;counter-reset:s;padding:0;margin:1.4em 0}
+  ol.steps>li{counter-increment:s;position:relative;padding:2px 0 18px 46px}
+  ol.steps>li::before{content:counter(s);position:absolute;inset-inline-start:0;top:0;
+    width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
+    background:var(--accent);color:#fff;font-weight:700;font-size:.95rem}
+  ol.steps>li:not(:last-child)::after{content:"";position:absolute;inset-inline-start:15px;top:34px;bottom:2px;width:2px;background:var(--border)}
+  ol.steps .s-title{font-weight:600}
+  figure{margin:1.6em 0}
+  figure svg{max-width:100%;height:auto;display:block;margin:0 auto;background:var(--surface);border-radius:var(--radius)}
+  figcaption{text-align:center;font-size:.85rem;color:var(--text-mute);margin-top:.7em}
+  details.quiz{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:14px 18px;margin:1em 0;box-shadow:var(--shadow)}
+  details.quiz>summary{cursor:pointer;font-weight:600;list-style:none}
+  details.quiz>summary::before{content:"？ ";color:var(--accent);font-weight:700}
+  details.quiz[open]>summary::before{content:"✓ ";color:var(--ok)}
+  details.quiz .a{margin-top:.7em;color:var(--text-soft)}
+  .refs{font-size:.9rem;color:var(--text-soft)}
+  .refs ol{padding-inline-start:1.4em}
+  footer.site{border-top:1px solid var(--border);margin-top:3em;padding-top:1.4em;font-size:.82rem;color:var(--text-mute)}
+  .disclaimer{font-size:.82rem;color:var(--text-mute);background:var(--surface-2);border-radius:var(--radius);padding:12px 16px;margin-top:1.2em}
+  .switch{font-size:.9rem;background:var(--info-soft);border:1px solid var(--border);border-radius:var(--radius);padding:10px 14px;margin:1.2em 0}
+  .backlink{display:inline-block;margin:22px 0 0;font-size:.9rem}
+  .theme-btn{position:fixed;top:14px;inset-inline-end:14px;z-index:10;background:var(--surface);
+    border:1px solid var(--border);color:var(--text);width:40px;height:40px;border-radius:50%;
+    cursor:pointer;font-size:18px;box-shadow:var(--shadow);display:grid;place-items:center}
+  @media print{.theme-btn{display:none}body{font-size:12pt}}
+</style>
+</head>
+<body>
+  <button class="theme-btn" aria-label="切換深/淺色" onclick="(function(r){var d=r.getAttribute('data-theme')==='dark'||(!r.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme:dark)').matches);r.setAttribute('data-theme',d?'light':'dark');})(document.documentElement)">◑</button>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="eyebrow">💙 健康知識・白話版</span>
+      <h1>心臟裡的「壞蛋白」：<br>一種新檢查能提早看見它</h1>
+      <p class="lede">有一類疾病，會讓身體裡的某些蛋白質「變質、結塊」，慢慢卡在器官裡——最怕卡在心臟。科學家做出一種新的顯影檢查，像貼上會發亮的標籤，把這些壞蛋白照出來。這篇用白話帶你認識它。</p>
+      <div class="meta">
+        <span><b>閱讀時間</b>　約 6 分鐘</span>
+        <span><b>寫給</b>　一般民眾與病友家屬</span>
+        <span><b>更新</b>　2026-07-14</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <div class="switch">
+      👩‍⚕️ 你是醫療人員或想看數據？這裡有<a href="124i-evuzamitide-cardiac-amyloid.html">專業版（含敏感度數據與研究方法）</a>。
+    </div>
+
+    <div class="callout tldr">
+      <p class="c-title">📌 三句話重點</p>
+      <ul>
+        <li>「類澱粉沉積症」是身體某些蛋白質變質、結塊卡在器官，<strong>卡在心臟時最危險</strong>。</li>
+        <li>過去的檢查不是看不清是哪種蛋白，就是只能抓其中一型；這個新檢查<strong>不分型別、還能看全身</strong>，甚至在還沒不舒服前就照得到。</li>
+        <li>它是<strong>打一針顯影劑再照相</strong>，安全、幾乎沒副作用；但目前<strong>仍在研究階段</strong>，不是一般醫院的常規檢查。</li>
+      </ul>
+    </div>
+
+    <h2><span class="num">01</span>「壞蛋白」是什麼意思？</h2>
+    <p>我們身體裡有很多蛋白質，正常時各司其職。但在某些情況下，有些蛋白質會<strong>摺疊錯誤、變質</strong>，然後像煮壞的蛋白一樣<strong>結成不溶解的塊狀纖維</strong>，一點一點堆積在器官裡。這種病叫做<strong>類澱粉沉積症</strong>。</p>
+    <p>它可以卡在很多地方，但如果堆在<strong>心臟</strong>，心臟肌肉會變厚、變硬，跳動和放鬆都變吃力，久了造成心臟衰竭。所以「有沒有卡到心臟、卡了多少」，是醫師很想及早知道的事。</p>
+
+    <div class="callout info">
+      <p class="c-title">💡 打個比方</p>
+      <p>想像心臟是一塊有彈性的海綿。壞蛋白就像慢慢滲進海綿裡的膠水，越積越多，海綿就越擠越硬、越來越難吸水又擠水——這就是為什麼會影響心臟功能。</p>
+    </div>
+
+    <h2><span class="num">02</span>為什麼現有的檢查不夠用？</h2>
+    <div class="cards">
+      <div class="card"><p class="k">心臟超音波 / 核磁共振</p><p class="v">能看到心臟「變厚了」，但<strong>看不出來是不是這種壞蛋白造成的</strong>。</p></div>
+      <div class="card"><p class="k">傳統核醫檢查</p><p class="v">能幫忙抓其中<strong>一種</strong>類型的壞蛋白，但對另一大類就使不上力。</p></div>
+      <div class="card"><p class="k">大家想要的</p><p class="v">一次就能<strong>認出各種壞蛋白、還能看全身</strong>、而且能量化的檢查。</p></div>
+    </div>
+
+    <h2><span class="num">03</span>這個新檢查厲害在哪？</h2>
+    <p>研究團隊設計了一種特別的小分子（一段人工合成的胜肽），它會<strong>主動去黏住壞蛋白</strong>——而且不管是哪一種類型都黏得上。接著在這個小分子掛上一個<strong>會發出訊號的安全標記</strong>，打進身體後，再用一台叫 <strong>PET/CT</strong> 的高階相機把它照出來。哪裡有壞蛋白，哪裡就會「亮起來」。</p>
+
+    <figure>
+      <svg viewBox="0 0 620 180" role="img" aria-label="示意圖：帶標記的小分子會黏上壞蛋白，用相機照出來後，有壞蛋白的地方會亮起來">
+        <!-- clump -->
+        <circle cx="70" cy="95" r="10" fill="var(--surface-2)" stroke="var(--border)"/>
+        <circle cx="90" cy="80" r="10" fill="var(--surface-2)" stroke="var(--border)"/>
+        <circle cx="86" cy="108" r="10" fill="var(--surface-2)" stroke="var(--border)"/>
+        <text x="80" y="150" text-anchor="middle" fill="var(--text-mute)" font-size="13">結塊的壞蛋白</text>
+        <!-- probe with tag -->
+        <rect x="150" y="82" width="70" height="26" rx="9" fill="var(--accent-soft)" stroke="var(--accent)"/>
+        <text x="185" y="99" text-anchor="middle" fill="var(--text)" font-size="12">小分子</text>
+        <circle cx="220" cy="82" r="11" fill="var(--accent-2)"/>
+        <text x="220" y="86" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">✦</text>
+        <text x="185" y="150" text-anchor="middle" fill="var(--text-mute)" font-size="13">會發亮的標記</text>
+        <!-- arrow -->
+        <path d="M255 95 H320" stroke="var(--text-mute)" stroke-width="2" marker-end="url(#ar)"/>
+        <text x="288" y="86" text-anchor="middle" fill="var(--text-soft)" font-size="12">照相</text>
+        <!-- camera -->
+        <rect x="336" y="60" width="110" height="72" rx="12" fill="var(--surface-2)" stroke="var(--border)"/>
+        <circle cx="391" cy="96" r="22" fill="none" stroke="var(--accent)" stroke-width="3"/>
+        <circle cx="391" cy="96" r="7" fill="var(--accent)"/>
+        <text x="391" y="150" text-anchor="middle" fill="var(--text-mute)" font-size="13">PET/CT 相機</text>
+        <!-- arrow -->
+        <path d="M462 95 H520" stroke="var(--text-mute)" stroke-width="2" marker-end="url(#ar)"/>
+        <!-- heart glowing -->
+        <path d="M565 78 c-10,-14 -34,-6 -34,12 c0,16 24,26 34,36 c10,-10 34,-20 34,-36 c0,-18 -24,-26 -34,-12 z" fill="var(--accent)" opacity="0.85"/>
+        <text x="565" y="150" text-anchor="middle" fill="var(--accent-strong)" font-size="13" font-weight="700">亮起來 = 有沉積</text>
+        <defs><marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+          <path d="M0,0 L7,3 L0,6" fill="var(--text-mute)"/></marker></defs>
+      </svg>
+      <figcaption>圖｜會黏壞蛋白的小分子＋會發亮的標記，用相機一照，有沉積的地方就亮起來。</figcaption>
+    </figure>
+
+    <p>在研究裡它表現得很好：</p>
+    <ul>
+      <li><strong>幾乎每位確診病人的心臟都照得出來</strong>，兩大類型的壞蛋白都能抓到。</li>
+      <li><strong>健康的人不會亮</strong>——研究中的健康受試者，心臟都沒有出現訊號。</li>
+      <li>最驚喜的是：有些人<strong>還沒有明顯心臟症狀</strong>、其他檢查也還正常，這個檢查卻已經照到心臟有沉積，代表它可能幫忙<strong>更早發現</strong>。</li>
+      <li>它還能<strong>順便看全身</strong>其他器官有沒有堆積。</li>
+    </ul>
+
+    <h2><span class="num">04</span>檢查會怎麼進行？會不會不舒服？</h2>
+    <ol class="steps">
+      <li><span class="s-title">前幾天吃保護藥</span>　先吃幾天含碘的藥水，保護甲狀腺。</li>
+      <li><span class="s-title">打一針顯影劑</span>　從靜脈注射一劑量很小的顯影劑，不是化療、也不是造成不適的藥。</li>
+      <li><span class="s-title">等待與照相</span>　等幾個小時讓顯影劑分布好，再躺上 PET/CT 照相，過程不痛。</li>
+    </ol>
+    <div class="callout ok">
+      <p class="c-title">✅ 安全性</p>
+      <p>研究中<strong>沒有人因此發生嚴重不良反應、也沒有死亡案例</strong>；只有一位出現輕微搔癢與排尿不適，很快就自行緩解。輻射劑量和一般常見的心臟核醫檢查差不多。</p>
+    </div>
+
+    <h2><span class="num">05</span>這對我或家人代表什麼？</h2>
+    <p>如果家人被懷疑或確診這類疾病，這種檢查的價值在於：<strong>更早、更全面地知道壞蛋白跑到哪裡、有多少</strong>，也可能在未來用來<strong>追蹤治療有沒有效</strong>。因為這類病「越早處理越好」，能提早看見是很重要的一步。</p>
+
+    <div class="callout warn">
+      <p class="c-title">⚠️ 但請記得：它還在研究階段</p>
+      <p>上面說的成果來自<strong>早期臨床研究</strong>，人數還不多。這個檢查<strong>目前不是一般醫院的常規項目</strong>，也還在持續驗證中。它<strong>不能拿來自我診斷</strong>——要不要做、以及結果怎麼解讀，都要由你的醫療團隊判斷。</p>
+    </div>
+
+    <div class="callout danger">
+      <p class="c-title">🚑 這些情況，記得找醫師</p>
+      <p>本篇是知識分享，不是要你對號入座。但若出現<strong>不明原因的喘、腳水腫、容易累、心臟超音波發現心臟壁變厚</strong>，或合併<strong>手腳發麻、腕隧道症候群</strong>等狀況，建議諮詢心臟科或相關專科，由醫師評估是否需要進一步檢查。</p>
+    </div>
+
+    <h2><span class="num">常見問題</span></h2>
+    <details class="quiz"><summary>這個檢查會很痛或有很多副作用嗎？</summary>
+      <div class="a">不會。它是打一針很少量的顯影劑再照相，過程不痛；研究中幾乎沒有副作用，只有一人輕微搔癢並自行好轉。</div></details>
+    <details class="quiz"><summary>健康的人照了會不會「誤判」成有病？</summary>
+      <div class="a">在研究裡，健康受試者的心臟都沒有亮起來，代表它比較不會亂報假警訊；不過研究人數還少，仍需更多驗證。</div></details>
+    <details class="quiz"><summary>我可以去醫院指定要做這個檢查嗎？</summary>
+      <div class="a">目前它仍屬研究階段、非常規檢查，不一定做得到。是否適合、有沒有其他更合適的檢查，請和你的醫師討論。</div></details>
+
+    <hr>
+
+    <section class="refs">
+      <h3>資料來源</h3>
+      <ol>
+        <li>本篇改寫自一篇 2023 年發表於《JACC: Cardiovascular Imaging》的早期臨床研究（第一期／第二期試驗）。詳細數據與方法見本站<a href="124i-evuzamitide-cardiac-amyloid.html">專業版</a>。</li>
+      </ol>
+    </section>
+
+    <div class="disclaimer">
+      本頁為衛教科普資訊，僅供一般了解，<strong>不能取代專業醫療診斷與治療建議</strong>。文中提到的檢查目前仍屬研究階段、非常規臨床項目。個別狀況請諮詢您的醫師或醫療團隊。
+    </div>
+
+    <p class="backlink"><a href="../index.html">← 回知識站首頁</a></p>
+
+    <footer class="site">
+      科普・衛教知識站　·　最後更新 2026-07-14　·　資料來源見上方。
+    </footer>
+  </main>
+</body>
+</html>

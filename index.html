@@ -1,206 +1,91 @@
 <!doctype html>
 <html lang="zh-Hant">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Lu-177 PSMA 放射配體治療臨床試驗地圖</title>
-    <link rel="stylesheet" href="radioligand-therapy.css">
-  </head>
-  <body>
-    <nav class="mobile-index" aria-label="主題快速切換">
-      <a href="#hero">首頁</a>
-      <a href="#intro">概覽</a>
-      <a href="#map">地圖</a>
-      <a href="#directions">方向</a>
-      <a href="#interpretation">提醒</a>
-      <a href="#questions">問題</a>
-    </nav>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>科普・衛教知識站</title>
+<meta name="description" content="用一頁把一個科學、數學或醫學題目講清楚。">
+<style>
+  :root{
+    --accent:#0d9488; --accent-strong:#0f766e; --accent-soft:#ccfbf1; --accent-2:#4f46e5;
+    --bg:#f8fafc; --surface:#fff; --surface-2:#f1f5f9; --border:#e2e8f0;
+    --text:#0f172a; --text-soft:#475569; --text-mute:#64748b;
+    --radius:16px; --shadow:0 1px 2px rgba(15,23,42,.06),0 10px 30px -14px rgba(15,23,42,.22);
+    --font:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Segoe UI",system-ui,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+    --accent:#2dd4bf; --accent-strong:#5eead4; --accent-soft:#134e4a; --accent-2:#818cf8;
+    --bg:#0b1120; --surface:#121a2b; --surface-2:#1a2438; --border:#26324a;
+    --text:#e8edf6; --text-soft:#aeb9cc; --text-mute:#8593ad;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 30px -14px rgba(0,0,0,.6);
+  }}
+  :root[data-theme="dark"]{
+    --accent:#2dd4bf; --accent-strong:#5eead4; --accent-soft:#134e4a; --accent-2:#818cf8;
+    --bg:#0b1120; --surface:#121a2b; --surface-2:#1a2438; --border:#26324a;
+    --text:#e8edf6; --text-soft:#aeb9cc; --text-mute:#8593ad;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 30px -14px rgba(0,0,0,.6);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.7}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px 80px}
+  header.hero{background:
+      radial-gradient(120% 150% at 100% 0%,var(--accent-soft) 0%,transparent 55%),
+      linear-gradient(180deg,var(--surface),var(--bg));
+    border-bottom:1px solid var(--border)}
+  .hero-inner{max-width:960px;margin:0 auto;padding:56px 20px 44px}
+  .eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:600;
+    color:var(--accent-strong);background:var(--accent-soft);padding:5px 12px;border-radius:999px;letter-spacing:.04em}
+  h1{font-size:clamp(2rem,6vw,3rem);margin:16px 0 10px;letter-spacing:-.02em}
+  .lede{font-size:1.15rem;color:var(--text-soft);max-width:56ch;margin:0}
+  h2.sec{font-size:1.05rem;color:var(--text-mute);font-weight:600;letter-spacing:.05em;
+    margin:2.4em 0 1em;text-transform:uppercase}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+  a.card{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:20px;box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
+  a.card:hover{transform:translateY(-3px);border-color:var(--accent)}
+  a.card .tag{align-self:flex-start;font-size:12px;font-weight:600;color:var(--accent-strong);
+    background:var(--accent-soft);padding:3px 10px;border-radius:999px}
+  a.card .t{font-size:1.15rem;font-weight:700;margin:2px 0 0}
+  a.card .d{font-size:.9rem;color:var(--text-soft);margin:0}
+  .empty{border:1.5px dashed var(--border);border-radius:var(--radius);padding:40px 24px;
+    text-align:center;color:var(--text-mute);background:var(--surface)}
+  .empty code{background:var(--surface-2);padding:.15em .5em;border-radius:6px;font-size:.9em}
+  footer{border-top:1px solid var(--border);margin-top:3em;padding-top:1.4em;
+    font-size:.82rem;color:var(--text-mute)}
+  .theme-btn{position:fixed;top:14px;inset-inline-end:14px;z-index:10;width:40px;height:40px;
+    border-radius:50%;background:var(--surface);border:1px solid var(--border);color:var(--text);
+    cursor:pointer;font-size:18px;box-shadow:var(--shadow)}
+</style>
+</head>
+<body>
+  <button class="theme-btn" aria-label="切換深/淺色" onclick="(function(r){var d=r.getAttribute('data-theme')==='dark'||(!r.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme:dark)').matches);r.setAttribute('data-theme',d?'light':'dark');})(document.documentElement)">◑</button>
 
-    <header class="hero topic" id="hero">
-      <nav class="topbar" aria-label="頁面導覽">
-        <a href="#map">試驗地圖</a>
-        <a href="#directions">研究方向</a>
-        <a href="#interpretation">解讀提醒</a>
-        <a href="#questions">未來問題</a>
-      </nav>
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="eyebrow">🔬 科普・衛教知識站</span>
+      <h1>把一個題目，<br>一頁講清楚。</h1>
+      <p class="lede">科學、數學、醫學與衛生教育的白話解說。每個主題一頁，好讀、好懂、可分享。</p>
+    </div>
+  </header>
 
-      <div class="hero-grid">
-        <section class="hero-copy" aria-labelledby="page-title">
-          <p class="eyebrow">Primo_LUIT-WEB_CY_06-2026</p>
-          <h1 id="page-title">鎦-177 PSMA 放射配體治療臨床試驗地圖</h1>
-          <p class="lead">
-            從研究設計、疾病階段與治療線別，整理 Lu-177 PSMA RLT 在攝護腺癌治療序列中的臨床研究演進。
-          </p>
-          <div class="hero-actions" aria-label="核心分類">
-            <span>mCRPC</span>
-            <span>mHSPC</span>
-            <span>Oligometastatic</span>
-            <span>Combination</span>
-          </div>
-          <a class="next-link" href="#intro">開始閱讀</a>
-        </section>
+  <main class="wrap">
+    <h2 class="sec">所有主題</h2>
 
-        <aside class="signal-panel" aria-label="治療研究視覺摘要">
-          <div class="orbit" aria-hidden="true">
-            <span class="nucleus">Lu-177</span>
-            <span class="ring ring-a"></span>
-            <span class="ring ring-b"></span>
-            <span class="dot dot-a"></span>
-            <span class="dot dot-b"></span>
-            <span class="dot dot-c"></span>
-          </div>
-          <dl>
-            <div>
-              <dt>研究主軸</dt>
-              <dd>治療序列前移、合併策略、個人化療程</dd>
-            </div>
-            <div>
-              <dt>影像角色</dt>
-              <dd>從診斷分期延伸到病灶異質性與策略討論</dd>
-            </div>
-          </dl>
-        </aside>
-      </div>
-    </header>
+    <div class="grid">
+      <a class="card" href="pages/cardiac-amyloid-new-scan-plain.html">
+        <span class="tag">健康知識・白話版</span>
+        <p class="t">心臟裡的「壞蛋白」</p>
+        <p class="d">用生活化的方式，認識心臟類澱粉沉積症與一種能提早看見它的新式檢查。</p>
+      </a>
+      <a class="card" href="pages/124i-evuzamitide-cardiac-amyloid.html">
+        <span class="tag">核醫・分子造影</span>
+        <p class="t">¹²⁴I-Evuzamitide PET</p>
+        <p class="d">不分型別、高敏感度偵測心臟與全身類澱粉沉積的新造影劑（JACC: CVI 2023 導讀）。</p>
+      </a>
+    </div>
 
-    <main>
-      <section class="section topic intro" id="intro" aria-labelledby="intro-title">
-        <div class="section-heading">
-          <p class="eyebrow">Overview</p>
-          <h2 id="intro-title">臨床研究正在從後線走向更早期與整合式設計</h2>
-        </div>
-        <p>
-          近年來，鎦-177 PSMA 放射配體治療（Lu-177 PSMA radioligand therapy, Lu-177 PSMA RLT）
-          相關臨床研究快速增加。研究主題從較後線的轉移性去勢抗性攝護腺癌（mCRPC），逐步延伸到化療前
-          mCRPC、轉移性賀爾蒙敏感型攝護腺癌（mHSPC）、寡轉移或寡復發攝護腺癌、術前治療探索，以及多種合併治療策略。
-        </p>
-        <a class="next-link" href="#map">下一題：試驗地圖</a>
-      </section>
-
-      <section class="section topic" id="map" aria-labelledby="map-title">
-        <div class="section-heading">
-          <p class="eyebrow">Clinical Trial Map</p>
-          <h2 id="map-title">依疾病階段與治療線別整理代表性試驗</h2>
-        </div>
-
-        <div class="timeline">
-          <article class="stage">
-            <span class="stage-index">01</span>
-            <div>
-              <h3>後線 mCRPC</h3>
-              <p>LuPSMA、TheraP、VISION 是常被討論的代表性研究，奠定 Lu-177 PSMA RLT 在較後線 mCRPC 治療序列中的研究基礎。</p>
-            </div>
-          </article>
-          <article class="stage">
-            <span class="stage-index">02</span>
-            <div>
-              <h3>化療前 mCRPC</h3>
-              <p>PSMAfore、SPLASH、ECLIPSE、PR.21、CaboLu 聚焦於 ARPI 後惡化進展、尚未接受 taxane chemotherapy 時的後續策略定位。</p>
-            </div>
-          </article>
-          <article class="stage">
-            <span class="stage-index">03</span>
-            <div>
-              <h3>mHSPC 治療整合</h3>
-              <p>PSMAddition 與 UpFrontPSMA 將 Lu-177 PSMA RLT 放入 ADT、ARPI 或 docetaxel 等標準治療的整合脈絡中評估。</p>
-            </div>
-          </article>
-          <article class="stage">
-            <span class="stage-index">04</span>
-            <div>
-              <h3>寡轉移與寡復發</h3>
-              <p>LUNAR 與 PSMA-DC 探索 Lu-177 PSMA RLT 與 SBRT 或局部治療策略整合，觀察疾病控制與延後系統性治療時機的研究價值。</p>
-            </div>
-          </article>
-        </div>
-        <a class="next-link" href="#directions">下一題：研究方向</a>
-      </section>
-
-      <section class="section topic split" id="directions" aria-labelledby="directions-title">
-        <div class="section-heading">
-          <p class="eyebrow">Research Directions</p>
-          <h2 id="directions-title">七個可用來閱讀研究版圖的方向</h2>
-        </div>
-
-        <ol class="direction-list">
-          <li><strong>後線 mCRPC：</strong>建立臨床研究基礎。</li>
-          <li><strong>化療前 mCRPC：</strong>比較 ARPI 後進展時的後續策略。</li>
-          <li><strong>mHSPC：</strong>探索更早期治療整合的研究設計。</li>
-          <li><strong>寡轉移／寡復發：</strong>與 SBRT 或局部治療策略整合。</li>
-          <li><strong>局限性／術前輔助治療：</strong>觀察術前治療探索價值。</li>
-          <li><strong>合併治療：</strong>評估可能性、安全性與治療序列平衡。</li>
-          <li><strong>劑量與療程個人化：</strong>研究劑量、週期與個人化治療安排。</li>
-        </ol>
-        <a class="next-link" href="#interpretation">下一題：解讀提醒</a>
-      </section>
-
-      <section class="section topic caution" id="interpretation" aria-labelledby="interpretation-title">
-        <div class="section-heading">
-          <p class="eyebrow">Interpretation Notes</p>
-          <h2 id="interpretation-title">閱讀研究結果時需要保留的提醒</h2>
-        </div>
-
-        <div class="note-grid">
-          <article>
-            <h3>PFS 不等於 OS 已確立</h3>
-            <p>無惡化存活期或影像學終點改善，不一定等同於整體存活期已經確立。</p>
-          </article>
-          <article>
-            <h3>試驗條件會影響解讀</h3>
-            <p>收案族群、PSMA PET 條件、是否使用 FDG PET、對照組設計與後續治療安排，都會影響結果判讀。</p>
-          </article>
-          <article>
-            <h3>ARPI switch 對照需謹慎外推</h3>
-            <p>以 ARPI 轉換治療作為對照的研究，不能直接外推為優於所有其他治療策略。</p>
-          </article>
-          <article>
-            <h3>越早使用不必然越好</h3>
-            <p>是否應更早使用 Lu-177 PSMA RLT，仍需依疾病階段、病人條件與長期追蹤資料判斷。</p>
-          </article>
-        </div>
-        <a class="next-link" href="#questions">下一題：未來問題</a>
-      </section>
-
-      <section class="section topic questions" id="questions" aria-labelledby="questions-title">
-        <div class="section-heading">
-          <p class="eyebrow">Open Questions</p>
-          <h2 id="questions-title">未來更重要的問題</h2>
-        </div>
-
-        <ul class="question-list">
-          <li>哪些影像特徵可能影響治療策略討論？</li>
-          <li>哪些病人族群可能從特定研究設計中受益？</li>
-          <li>PSMA heterogeneity、FDG-discordant disease、骨髓儲備、腎功能與疾病進展速度，如何影響治療序列安排？</li>
-          <li>Lu-177 PSMA RLT 應如何與現有治療策略互補，而不是單純取代？</li>
-        </ul>
-        <a class="next-link" href="#conclusion">下一題：PSMA PET 角色</a>
-      </section>
-
-      <section class="section topic conclusion" id="conclusion" aria-labelledby="conclusion-title">
-        <div class="section-heading">
-          <p class="eyebrow">Role of PSMA PET</p>
-          <h2 id="conclusion-title">影像不只是有亮或沒亮</h2>
-        </div>
-        <p>
-          PSMA PET 在攝護腺癌診療中的角色，已經不再只是診斷與分期，而是協助臨床團隊更精準理解疾病分布、
-          腫瘤異質性與後續治療策略討論。
-        </p>
-        <a class="next-link" href="#disclaimer">下一題：教育性聲明</a>
-      </section>
-    </main>
-
-    <footer class="footer topic" id="disclaimer">
-      <section aria-labelledby="disclaimer-title">
-        <p class="eyebrow">Disclaimer</p>
-        <h2 id="disclaimer-title">教育性聲明</h2>
-        <p>
-          本頁為公開文獻與臨床試驗設計之教育性整理，僅供醫療專業人員教育目的使用，不替代任何醫療建議、
-          診斷、治療或臨床判斷。文中提及之研究藥物、研究設計、適應症、療效與安全性，應以各國衛生主管機關
-          核准的完整處方資訊、仿單、正式發表資料、臨床試驗結果及醫療專業判斷為準。
-        </p>
-      </section>
-      <p class="tags">#Lu177PSMARLT #PSMA #RadioligandTherapy #mCRPC #mHSPC #ProstateCancer #PrecisionMedicine</p>
-      <a class="next-link" href="#hero">回到首頁</a>
-    </footer>
-  </body>
+    <footer>科普・衛教知識站　·　內容為衛教資訊，不能取代專業醫療診斷與建議。</footer>
+  </main>
+</body>
 </html>

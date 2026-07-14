@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¹²⁴I-Evuzamitide PET：一次看懂心臟類澱粉造影的新解方</title>
+<meta name="description" content="以 ¹²⁴I-p5+14（evuzamitide）做 PET/CT，能不分型別、高敏感度偵測心臟與全身類澱粉沉積。JACC: CVI 2023 Phase 1/2 研究導讀。">
+<style>
+  :root{
+    --accent:#0d9488; --accent-strong:#0f766e; --accent-soft:#ccfbf1; --accent-2:#4f46e5;
+    --bg:#f8fafc; --surface:#fff; --surface-2:#f1f5f9; --border:#e2e8f0;
+    --text:#0f172a; --text-soft:#475569; --text-mute:#64748b;
+    --info:#0284c7; --info-soft:#e0f2fe; --ok:#16a34a; --ok-soft:#dcfce7;
+    --warn:#d97706; --warn-soft:#fef3c7; --danger:#dc2626; --danger-soft:#fee2e2;
+    --radius:14px; --shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px -12px rgba(15,23,42,.18);
+    --maxw:820px;
+    --font:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Segoe UI",system-ui,-apple-system,sans-serif;
+    --mono:"SFMono-Regular",ui-monospace,Consolas,monospace;
+  }
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+    --accent:#2dd4bf; --accent-strong:#5eead4; --accent-soft:#134e4a; --accent-2:#818cf8;
+    --bg:#0b1120; --surface:#121a2b; --surface-2:#1a2438; --border:#26324a;
+    --text:#e8edf6; --text-soft:#aeb9cc; --text-mute:#8593ad;
+    --info:#38bdf8; --info-soft:#0c2b3f; --ok:#4ade80; --ok-soft:#0f2e1c;
+    --warn:#fbbf24; --warn-soft:#3a2c0a; --danger:#f87171; --danger-soft:#3a1414;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.6);
+  }}
+  :root[data-theme="dark"]{
+    --accent:#2dd4bf; --accent-strong:#5eead4; --accent-soft:#134e4a; --accent-2:#818cf8;
+    --bg:#0b1120; --surface:#121a2b; --surface-2:#1a2438; --border:#26324a;
+    --text:#e8edf6; --text-soft:#aeb9cc; --text-mute:#8593ad;
+    --info:#38bdf8; --info-soft:#0c2b3f; --ok:#4ade80; --ok-soft:#0f2e1c;
+    --warn:#fbbf24; --warn-soft:#3a2c0a; --danger:#f87171; --danger-soft:#3a1414;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.6);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);
+    line-height:1.75;font-size:17px;letter-spacing:.01em;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px 96px}
+  header.hero{background:
+      radial-gradient(120% 140% at 100% 0%,var(--accent-soft) 0%,transparent 55%),
+      linear-gradient(180deg,var(--surface) 0%,var(--bg) 100%);
+    border-bottom:1px solid var(--border)}
+  .hero-inner{max-width:var(--maxw);margin:0 auto;padding:40px 20px 34px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;
+    color:var(--accent-strong);background:var(--accent-soft);padding:5px 12px;border-radius:999px;letter-spacing:.04em}
+  h1{font-size:clamp(1.8rem,4.6vw,2.5rem);line-height:1.25;margin:16px 0 10px;letter-spacing:-.01em}
+  .lede{font-size:1.12rem;color:var(--text-soft);margin:0;max-width:62ch}
+  .meta{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px 16px;font-size:.85rem;color:var(--text-mute)}
+  .meta b{color:var(--text-soft);font-weight:600}
+  h2{font-size:1.5rem;margin:2.4em 0 .6em;letter-spacing:-.01em}
+  h2 .num{color:var(--accent);font-variant-numeric:tabular-nums;margin-inline-end:.4em}
+  h3{font-size:1.16rem;margin:1.8em 0 .5em}
+  p{margin:0 0 1.1em}
+  a{color:var(--accent-strong);text-underline-offset:3px}
+  strong{font-weight:700}
+  mark{background:var(--accent-soft);color:inherit;padding:0 .2em;border-radius:4px}
+  ul,ol{padding-inline-start:1.4em;margin:0 0 1.2em}
+  li{margin:.35em 0}
+  hr{border:0;border-top:1px solid var(--border);margin:2.4em 0}
+  code{font-family:var(--mono);font-size:.9em;background:var(--surface-2);padding:.12em .4em;border-radius:5px}
+  sub,sup{font-size:.72em}
+  .callout{border:1px solid var(--border);border-inline-start:4px solid var(--accent);
+    background:var(--surface);border-radius:var(--radius);padding:16px 18px;margin:1.4em 0;box-shadow:var(--shadow)}
+  .callout .c-title{font-weight:700;margin:0 0 .4em;display:flex;align-items:center;gap:8px}
+  .callout p:last-child,.callout ul:last-child{margin-bottom:0}
+  .callout.info{border-inline-start-color:var(--info)} .callout.info .c-title{color:var(--info)}
+  .callout.tldr .c-title{color:var(--accent-strong)}
+  .callout.ok{border-inline-start-color:var(--ok)} .callout.ok .c-title{color:var(--ok)}
+  .callout.warn{border-inline-start-color:var(--warn)} .callout.warn .c-title{color:var(--warn)}
+  .callout.danger{border-inline-start-color:var(--danger)} .callout.danger .c-title{color:var(--danger)}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:1.4em 0}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:16px 18px;box-shadow:var(--shadow)}
+  .card .k{font-weight:700;color:var(--accent-strong);margin:0 0 .3em}
+  .card .v{color:var(--text-soft);font-size:.95rem;margin:0}
+  ol.steps{list-style:none;counter-reset:s;padding:0;margin:1.4em 0}
+  ol.steps>li{counter-increment:s;position:relative;padding:2px 0 18px 46px}
+  ol.steps>li::before{content:counter(s);position:absolute;inset-inline-start:0;top:0;
+    width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
+    background:var(--accent);color:#fff;font-weight:700;font-size:.95rem}
+  ol.steps>li:not(:last-child)::after{content:"";position:absolute;inset-inline-start:15px;top:34px;bottom:2px;width:2px;background:var(--border)}
+  ol.steps .s-title{font-weight:600}
+  .table-scroll{overflow-x:auto;margin:1.4em 0;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+  table{border-collapse:collapse;width:100%;font-size:.95rem;background:var(--surface)}
+  th,td{padding:11px 14px;text-align:start;border-bottom:1px solid var(--border)}
+  thead th{background:var(--surface-2);font-weight:700}
+  tbody tr:last-child td{border-bottom:0}
+  td.num,th.num{text-align:end;font-variant-numeric:tabular-nums}
+  figure{margin:1.6em 0}
+  figure svg{max-width:100%;height:auto;display:block;margin:0 auto;background:var(--surface);border-radius:var(--radius)}
+  figcaption{text-align:center;font-size:.85rem;color:var(--text-mute);margin-top:.7em}
+  details.quiz{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:14px 18px;margin:1em 0;box-shadow:var(--shadow)}
+  details.quiz>summary{cursor:pointer;font-weight:600;list-style:none}
+  details.quiz>summary::before{content:"？ ";color:var(--accent);font-weight:700}
+  details.quiz[open]>summary::before{content:"✓ ";color:var(--ok)}
+  details.quiz .a{margin-top:.7em;color:var(--text-soft)}
+  .refs{font-size:.9rem;color:var(--text-soft)}
+  .refs ol{padding-inline-start:1.4em}
+  footer.site{border-top:1px solid var(--border);margin-top:3em;padding-top:1.4em;font-size:.82rem;color:var(--text-mute)}
+  .disclaimer{font-size:.82rem;color:var(--text-mute);background:var(--surface-2);border-radius:var(--radius);padding:12px 16px;margin-top:1.2em}
+  .backlink{display:inline-block;margin:22px 0 0;font-size:.9rem}
+  .theme-btn{position:fixed;top:14px;inset-inline-end:14px;z-index:10;background:var(--surface);
+    border:1px solid var(--border);color:var(--text);width:40px;height:40px;border-radius:50%;
+    cursor:pointer;font-size:18px;box-shadow:var(--shadow);display:grid;place-items:center}
+  @media print{.theme-btn{display:none}body{font-size:12pt}}
+</style>
+</head>
+<body>
+  <button class="theme-btn" aria-label="切換深/淺色" onclick="(function(r){var d=r.getAttribute('data-theme')==='dark'||(!r.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme:dark)').matches);r.setAttribute('data-theme',d?'light':'dark');})(document.documentElement)">◑</button>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="eyebrow">🔬 核醫・分子造影</span>
+      <h1><sup style="font-size:.5em">124</sup>I-Evuzamitide PET：<br>心臟類澱粉造影的新解方</h1>
+      <p class="lede">一支「泛類澱粉結合胜肽」搭上正子核種 ¹²⁴I，能<strong>不分型別</strong>、以近乎百分百的敏感度看見心臟與全身的類澱粉沉積——連臨床還沒發現的都照得出來。</p>
+      <div class="meta">
+        <span><b>閱讀時間</b>　約 8 分鐘</span>
+        <span><b>對象</b>　醫療人員／學生</span>
+        <span><b>更新</b>　2026-07-14</span>
+        <span><b>導讀自</b>　JACC: CVI 2023 Phase 1/2</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <div class="callout info" style="border-inline-start-color:var(--info)">
+      <p class="c-title">🙋 想給病人或家屬看？</p>
+      <p>這裡有<a href="cardiac-amyloid-new-scan-plain.html">一般民眾白話版</a>——少術語、多比喻，適合非醫療背景的讀者。</p>
+    </div>
+
+    <div class="callout tldr">
+      <p class="c-title">📌 一分鐘懶人包</p>
+      <ul>
+        <li><strong>造影劑</strong>：¹²⁴I-evuzamitide（合成胜肽 p5+14）直接結合各型類澱粉纖維，用 PET/CT 定量造影。</li>
+        <li><strong>表現</strong>：心臟敏感度 <mark>96.2%</mark>、健康者特異度 <mark>100%</mark>（無一例假陽性）；AL 與 ATTR 都測得到。</li>
+        <li><strong>亮點</strong>：在臨床「尚無」心臟侵犯證據者中，仍有 27%（AL）／67%（ATTR）照到心臟攝取，暗示可偵測<strong>早期／症狀前</strong>病灶。</li>
+        <li><strong>定位</strong>：安全、耐受良好，已取得美歐孤兒藥資格；仍屬<strong>研究階段</strong>。</li>
+      </ul>
+    </div>
+
+    <h2><span class="num">01</span>為什麼需要一支新的類澱粉造影劑？</h2>
+    <p>類澱粉沉積症是錯誤摺疊的蛋白質形成不溶纖維、沉積在組織裡的疾病。它會侵犯任何器官，但<strong>心臟受累最要命</strong>——造成限制型／肥厚型心肌病變，是預後的關鍵。問題在於：既有的影像工具各有死角。</p>
+    <div class="cards">
+      <div class="card"><p class="k">心臟超音波 / MRI</p><p class="v">看得到結構與功能異常，但<strong>不具類澱粉專一性</strong>，無法確認沉積本身。</p></div>
+      <div class="card"><p class="k">⁹⁹ᵐTc-PyP 骨掃描劑</p><p class="v">臨床用於診斷心臟 ATTR，但<strong>只對 ATTR 有效</strong>、且結合的是相關微鈣化而非纖維。</p></div>
+      <div class="card"><p class="k">尚缺的工具</p><p class="v">能<strong>直接結合類澱粉、可定量、一次看心臟＋全身</strong>的非侵入性造影。</p></div>
+    </div>
+
+    <h2><span class="num">02</span>造影劑怎麼運作？</h2>
+    <p><strong>p5+14（evuzamitide）</strong>是一段 45 個胺基酸的合成胜肽，屬「泛類澱粉結合」——靠 12 個離胺酸側鏈的<strong>靜電作用</strong>抓住各種型別的類澱粉纖維，不挑 AL 還是 ATTR。把它用正子核種 <strong>¹²⁴I</strong>（半衰期 4.2 天）標定後，就成了一支能做 PET/CT 高解析、定量造影的分子探針。</p>
+
+    <figure>
+      <svg viewBox="0 0 640 220" role="img" aria-label="示意圖：帶有 124 碘標記的 p5+14 胜肽，靠正電荷結合帶負電的類澱粉纖維，再由 PET/CT 造影並以 SUVR 定量">
+        <!-- fibril -->
+        <rect x="24" y="150" width="180" height="26" rx="13" fill="var(--surface-2)" stroke="var(--border)"/>
+        <text x="114" y="196" text-anchor="middle" fill="var(--text-mute)" font-size="13">類澱粉纖維（帶負電）</text>
+        <text x="46" y="168" fill="var(--text-mute)" font-size="13">–</text>
+        <text x="86" y="168" fill="var(--text-mute)" font-size="13">–</text>
+        <text x="126" y="168" fill="var(--text-mute)" font-size="13">–</text>
+        <text x="166" y="168" fill="var(--text-mute)" font-size="13">–</text>
+        <!-- peptide -->
+        <rect x="44" y="96" width="140" height="34" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/>
+        <text x="114" y="118" text-anchor="middle" fill="var(--text)" font-size="14">p5+14 胜肽（＋）</text>
+        <!-- 124I tag -->
+        <circle cx="184" cy="96" r="16" fill="var(--accent-2)"/>
+        <text x="184" y="101" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">¹²⁴I</text>
+        <!-- electrostatic bonds -->
+        <path d="M64 130 L64 150 M104 130 L104 150 M144 130 L144 150" stroke="var(--accent)" stroke-width="2" stroke-dasharray="3 3"/>
+        <!-- arrow -->
+        <path d="M300 133 H388" stroke="var(--text-mute)" stroke-width="2" marker-end="url(#ar)"/>
+        <text x="344" y="124" text-anchor="middle" fill="var(--text-soft)" font-size="13">β⁺ 衰變</text>
+        <!-- PET scanner -->
+        <rect x="404" y="86" width="128" height="96" rx="14" fill="var(--surface-2)" stroke="var(--border)"/>
+        <circle cx="468" cy="134" r="30" fill="none" stroke="var(--accent)" stroke-width="3"/>
+        <circle cx="468" cy="134" r="9" fill="var(--accent)"/>
+        <text x="468" y="204" text-anchor="middle" fill="var(--text-mute)" font-size="13">PET / CT</text>
+        <!-- SUVR -->
+        <path d="M540 134 H600" stroke="var(--text-mute)" stroke-width="2" marker-end="url(#ar)"/>
+        <text x="600" y="128" text-anchor="middle" fill="var(--accent-strong)" font-size="13" font-weight="700">SUVR</text>
+        <text x="600" y="146" text-anchor="middle" fill="var(--text-mute)" font-size="11">定量</text>
+        <defs><marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+          <path d="M0,0 L7,3 L0,6" fill="var(--text-mute)"/></marker></defs>
+      </svg>
+      <figcaption>圖 1｜帶正電的胜肽以靜電作用結合帶負電的纖維，¹²⁴I 放出正子供 PET 造影，再以 SUVR（以血池標準化）做半定量。</figcaption>
+    </figure>
+
+    <div class="callout info">
+      <p class="c-title">💡 換個方式想</p>
+      <p>把類澱粉纖維想成一條佈滿負電荷的魔鬼氈，p5+14 就是一片帶正電、能黏上「各種款式」魔鬼氈的貼片；¹²⁴I 則是貼片上的小燈泡，讓 PET 精準定位並量出「有多亮」。</p>
+    </div>
+
+    <h2><span class="num">03</span>這個研究怎麼做？</h2>
+    <p>單中心、開放標籤的 first-in-human Phase 1/2 試驗（NCT03678259），共 57 人：50 位全身性類澱粉症病人（涵蓋 8 種亞型）、2 位無症狀 TTR 變異帶因者、5 位健康對照。</p>
+    <ol class="steps">
+      <li><span class="s-title">前處理</span>　口服碘化鉀 7 天阻斷甲狀腺（游離 ¹²⁴I 會被甲狀腺攝取）。</li>
+      <li><span class="s-title">給藥</span>　單次靜脈注射約 1.4 mg ／ 71.5 MBq 的 ¹²⁴I-evuzamitide。</li>
+      <li><span class="s-title">造影</span>　注射後約 5.2 小時做全身 PET/CT，並取心臟門控影像。</li>
+      <li><span class="s-title">判讀</span>　盲讀者肉眼＋半定量評估 13 個器官；以血池標準化算 SUVR。</li>
+      <li><span class="s-title">對照真值</span>　器官侵犯以病歷（生物標記、超音波、CMR、核醫、切片）為準。</li>
+    </ol>
+
+    <h2><span class="num">04</span>結果：照得多準？</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>指標</th><th class="num">數值</th><th>95% CI</th></tr></thead>
+        <tbody>
+          <tr><td>病人層級敏感度（任一器官）</td><td class="num">93.6%</td><td>82.8–97.8</td></tr>
+          <tr><td>心臟敏感度（全體，n=26）</td><td class="num">96.2%</td><td>81.1–99.8</td></tr>
+          <tr><td>‧ AL 心臟敏感度</td><td class="num">92.9%</td><td>68.5–99.6（13/14）</td></tr>
+          <tr><td>‧ ATTR 心臟敏感度</td><td class="num">100%</td><td>74.2–100（11/11）</td></tr>
+          <tr><td>心臟特異度（健康對照）</td><td class="num">100%</td><td>56.6–100（5/5）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 560 240" role="img" aria-label="長條圖：心臟敏感度 AL 92.9%、ATTR 100%、全體 96.2%，健康對照心臟攝取 0%">
+        <!-- axis -->
+        <line x1="70" y1="20" x2="70" y2="185" stroke="var(--border)"/>
+        <line x1="70" y1="185" x2="535" y2="185" stroke="var(--border)"/>
+        <!-- gridline 100% -->
+        <line x1="70" y1="30" x2="535" y2="30" stroke="var(--border)" stroke-dasharray="3 4"/>
+        <text x="60" y="34" text-anchor="end" fill="var(--text-mute)" font-size="12">100%</text>
+        <text x="60" y="189" text-anchor="end" fill="var(--text-mute)" font-size="12">0%</text>
+        <!-- bars: baseline y=185, 100% -> y=30 (height 155) -->
+        <!-- AL 92.9% -> h=144, y=41 -->
+        <rect x="110" y="41" width="80" height="144" rx="6" fill="var(--accent)"/>
+        <text x="150" y="34" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">92.9%</text>
+        <text x="150" y="205" text-anchor="middle" fill="var(--text-soft)" font-size="13">AL 心臟</text>
+        <!-- ATTR 100% -> h=155, y=30 -->
+        <rect x="230" y="30" width="80" height="155" rx="6" fill="var(--accent)"/>
+        <text x="270" y="24" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">100%</text>
+        <text x="270" y="205" text-anchor="middle" fill="var(--text-soft)" font-size="13">ATTR 心臟</text>
+        <!-- All 96.2% -> h=149, y=36 -->
+        <rect x="350" y="36" width="80" height="149" rx="6" fill="var(--accent-2)"/>
+        <text x="390" y="30" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">96.2%</text>
+        <text x="390" y="205" text-anchor="middle" fill="var(--text-soft)" font-size="13">全體心臟</text>
+        <!-- Healthy 0% (specificity 100%) -->
+        <rect x="470" y="183" width="40" height="2" rx="1" fill="var(--text-mute)"/>
+        <text x="490" y="176" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">0%</text>
+        <text x="490" y="205" text-anchor="middle" fill="var(--text-soft)" font-size="12">健康者</text>
+        <text x="490" y="221" text-anchor="middle" fill="var(--text-mute)" font-size="11">攝取</text>
+      </svg>
+      <figcaption>圖 2｜心臟敏感度：AL 與 ATTR 皆高；健康者無一例心臟攝取（特異度 100%）。</figcaption>
+    </figure>
+
+    <div class="callout ok">
+      <p class="c-title">✅ 最有意思的發現：可能偵測「症狀前」病灶</p>
+      <p>在臨床上<strong>尚無</strong>心臟侵犯證據的病人中，本劑仍在 <strong>27%（AL）</strong> 與 <strong>67%（ATTR）</strong> 照到心臟攝取；其中有人 ⁹⁹ᵐTc-PyP 陰性、NT-proBNP 正常。一名 PyP 陰性但本劑陽性者，後續心肌切片組織學證實有類澱粉。此外，AL 病人的心臟 SUVR 與血清 NT-proBNP 顯著相關（以肌酸酐校正腎功能後 rS 由 0.48 升至 0.61）。</p>
+    </div>
+
+    <h3>和現行 ⁹⁹ᵐTc-PyP 有何不同？</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>面向</th><th>⁹⁹ᵐTc-PyP</th><th>¹²⁴I-Evuzamitide</th></tr></thead>
+        <tbody>
+          <tr><td>影像模式</td><td>SPECT（平面／斷層）</td><td>PET/CT（定量、高解析）</td></tr>
+          <tr><td>適用型別</td><td>主要 ATTR</td><td>泛型別（AL、ATTR 及少見型皆可）</td></tr>
+          <tr><td>結合對象</td><td>類澱粉相關微鈣化（機轉未明）</td><td>直接結合類澱粉纖維</td></tr>
+          <tr><td>評估範圍</td><td>以心臟為主</td><td>心臟＋全身心外沉積</td></tr>
+          <tr><td>定量</td><td>半定量（心臟/骨比值等）</td><td>SUVR，可望追蹤療效</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout warn">
+      <p class="c-title">⚠️ 別過度解讀</p>
+      <p>這是<strong>早期（Phase 1/2）</strong>研究：器官侵犯的「真值」取自病歷、<strong>未做同期切片對照</strong>；受試需長途往返可能排除了重症（收案偏差）；判讀僅單一放射科醫師；健康對照人數少，<strong>尚未定出 SUVR 陽性切點</strong>。高敏感度令人期待，但仍需在「意圖診斷族群」與療效追蹤情境驗證。</p>
+    </div>
+
+    <h2><span class="num">05</span>重點回顧與自我檢測</h2>
+    <details class="quiz"><summary>為什麼 ¹²⁴I-evuzamitide 相對 ⁹⁹ᵐTc-PyP 的一大優勢，是「不分型別」？</summary>
+      <div class="a">因為 p5+14 是靠靜電作用直接結合類澱粉纖維的共通結構，對 AL、ATTR 及少見型都有效；而 PyP 主要只對 ATTR 顯影。</div></details>
+    <details class="quiz"><summary>研究前為何要口服碘化鉀？</summary>
+      <div class="a">阻斷甲狀腺，避免代謝後游離出的 ¹²⁴I 被甲狀腺攝取而干擾影像／增加甲狀腺劑量。</div></details>
+    <details class="quiz"><summary>「健康者特異度 100%」在這裡代表什麼？</summary>
+      <div class="a">5 位健康對照者<strong>無一例</strong>出現心臟攝取，代表本劑在正常心肌不會產生假陽性訊號（但樣本數少，仍待擴大驗證）。</div></details>
+
+    <hr>
+
+    <section class="refs">
+      <h3>參考資料</h3>
+      <ol>
+        <li>Wall JS, Martin EB, Lands R, et al. Cardiac Amyloid Detection by PET/CT Imaging of Iodine (¹²⁴I) Evuzamitide (¹²⁴I-p5+14): A Phase 1/2 Study. <em>JACC Cardiovasc Imaging</em>. 2023;16(11):1433–1448. doi:10.1016/j.jcmg.2023.08.009（NCT03678259）</li>
+        <li>內部素材對照：<code>[[124I-evuzamitide-cardiac-amyloid-pet]]</code>（本站 sources 摘要）</li>
+      </ol>
+    </section>
+
+    <div class="disclaimer">
+      本頁為研究導讀與衛教科普，僅供醫療專業與教育參考，<strong>不能取代專業醫療診斷與治療建議</strong>。文中造影劑目前屬<strong>研究階段（investigational）</strong>，非常規臨床檢查；個別臨床應用與判讀請依所在機構規範並諮詢相關專科醫師。
+    </div>
+
+    <p class="backlink"><a href="../index.html">← 回知識站首頁</a></p>
+
+    <footer class="site">
+      科普・衛教知識站　·　最後更新 2026-07-14　·　導讀自 JACC: Cardiovascular Imaging 2023;16(11):1433–1448。
+    </footer>
+  </main>
+</body>
+</html>
